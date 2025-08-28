@@ -1,0 +1,32 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Test</ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="danger" (click)="deleteAllMessages()"> X</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" *ngIf="isValidToken">
+  <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
+  <div *ngIf="!loading && messages.length === 0">
+    <p>No Data found.</p>
+  </div>
+
+  <div *ngFor="let msg of messages">
+    <div [ngClass]="{ 'my-message': isMyMessage(msg), 'other-message': !isMyMessage(msg) }">
+      <strong>{{ msg.username }}</strong>: {{ msg.text }}
+      <br />
+      <span style="font-size: 9px; color: gray;">
+        {{ getFormattedTime(msg.timestamp) }}
+      </span>
+    </div>
+  </div>
+  <div style="padding-bottom: 70px;" class="input-bar">
+    <ion-item>
+      <ion-input [(ngModel)]="newMsg" placeholder="Placeholder"></ion-input>
+      <ion-button slot="end" (click)="sendData()">Submit</ion-button>
+    </ion-item>
+  </div>
+
+</ion-content>
